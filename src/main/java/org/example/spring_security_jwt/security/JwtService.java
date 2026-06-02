@@ -19,6 +19,7 @@ public class JwtService {
     @Value("${jwt.expiration}")
     private long expiration;
 
+    // JWT :    header.payload.signature
     private SecretKey getKey() {
 
         log.info("inside getKey ");
@@ -27,6 +28,8 @@ public class JwtService {
         );
     }
 
+    // first token as: username: Ashish
+    // second token as: username: Hemant
     public String generateToken(String username) {
 
         return Jwts.builder()

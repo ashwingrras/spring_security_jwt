@@ -27,13 +27,13 @@ public class JwtAuthenticationFilter
             HttpServletResponse response,
             FilterChain filterChain)
             throws ServletException, IOException {
-
+        System.out.println("inside doFilterInternal");
         String authHeader =
                 request.getHeader("Authorization");
 
         if (authHeader == null
                 || !authHeader.startsWith("Bearer ")) {
-
+            System.out.println("inside authHeader null ");
             filterChain.doFilter(
                     request,
                     response
@@ -44,7 +44,7 @@ public class JwtAuthenticationFilter
 
         String token =
                 authHeader.substring(7);
-
+        System.out.println(" token received as "+token);
         String username =
                 jwtService.extractUsername(token);
 

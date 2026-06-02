@@ -31,7 +31,7 @@ public class CustomUserDetailsService
                 .orElseThrow(() ->
                         new UsernameNotFoundException(
                                 "User not found"));
-
+        System.out.println("user found, returning UserDetails, user "+user.getUsername());
         return org.springframework.security.core.userdetails.User
                 .builder()
                 .username(user.getUsername())

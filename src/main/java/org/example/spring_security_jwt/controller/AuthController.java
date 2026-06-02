@@ -38,7 +38,7 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponse login(
             @Valid @RequestBody LoginRequest request) {
-
+        System.out.println(" at login controller");
         Authentication auth =
                 authenticationManager.authenticate(
 
@@ -47,10 +47,11 @@ public class AuthController {
                                 request.getPassword()
                         )
                 );
-
+        System.out.println(" after user authenticate ");
+        // here user object get
         UserDetails user =
                 (UserDetails) auth.getPrincipal();
-
+        System.out.println(" now generating token ");
         String token =
                 authService.login(
                         User.builder()

@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>>
     handleValidationException(
             MethodArgumentNotValidException ex) {
-
+        System.out.println(" at handleValidationException");
         Map<String, String> errors =
                 new HashMap<>();
 
@@ -53,7 +53,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse>
     handleUserAlreadyExists(
             UserAlreadyExistsException ex) {
-
+        System.out.println(" at handleUserAlreadyExists");
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(
@@ -76,7 +76,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse>
     handleNotFound(
             ResourceNotFoundException ex) {
-
+        System.out.println(" at handleNotFound");
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(
@@ -99,7 +99,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse>
     handleBadCredentials(
             BadCredentialsException ex) {
-
+        System.out.println(" at handleBadCredentials");
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(
@@ -122,7 +122,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse>
     handleException(Exception ex) {
-
+        System.out.println(" at handleException");
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(

@@ -40,7 +40,7 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(
             HttpSecurity http)
             throws Exception {
-
+        System.out.println("inside securityFilterChain");
         return http
 
                 .csrf(csrf -> csrf.disable())
